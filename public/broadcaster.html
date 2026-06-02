@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>WaveCast Broadcaster</title>
+<style>
+body{
+font-family:Arial;
+background:#111827;
+color:white;
+text-align:center;
+padding:20px;
+}
+button,input{
+margin:10px;
+padding:10px;
+}
+#chatBox,#notifications{
+height:150px;
+overflow:auto;
+background:#222;
+padding:10px;
+margin:10px;
+}
+video,audio{
+width:400px;
+margin:10px;
+}
+</style>
+</head>
+<body>
+
+<h1>🎙 WaveCast Broadcaster</h1>
+
+<p>Usuarios conectados: <span id="users">0</span></p>
+
+<button id="micBtn">Micrófono</button>
+<button id="muteBtn">Mute</button>
+<button id="cameraBtn">Compartir Pantalla</button>
+<button id="webcamBtn">Activar Cámara Web</button>
+<button id="startBtn">Iniciar Streaming</button>
+<button id="stopBtn">Detener Streaming</button>
+
+<input type="file" id="songInput" accept="audio/*">
+
+<audio id="audioPlayer" controls></audio>
+<video id="localVideo" autoplay muted></video>
+
+<h3>🔥 Reacciones</h3>
+<div id="reactions"></div>
+
+<h3>🔔 Notificaciones</h3>
+<div id="notifications"></div>
+
+<h3>💬 Chat</h3>
+<div id="chatBox"></div>
+<input id="chatInput">
+<button id="sendBtn">Enviar</button>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/libs/simplepeer.min.js"></script>
+<script src="broadcaster.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>WaveCast Listener</title>
+<style>
+body{
+font-family:Arial;
+background:#1f2937;
+color:white;
+text-align:center;
+padding:20px;
+}
+button,input{
+margin:10px;
+padding:10px;
+}
+#chatBox,#notifications{
+height:150px;
+overflow:auto;
+background:#222;
+padding:10px;
+margin:10px;
+}
+video,audio{
+width:400px;
+margin:10px;
+}
+</style>
+</head>
+<body>
+
+<h1>🎧 WaveCast Listener</h1>
+
+<input id="username" placeholder="Tu nombre">
+
+<p>Usuarios conectados: <span id="users">0</span></p>
+
+<button id="connectBtn">Conectar</button>
+<button id="disconnectBtn">Desconectar</button>
+
+<p id="status">Desconectado</p>
+
+<video id="liveVideo" autoplay controls></video>
+<audio id="liveAudio" controls autoplay></audio>
+
+<h3>🔥 Reacciones</h3>
+<button onclick="sendReaction('❤️')">❤️</button>
+<button onclick="sendReaction('🔥')">🔥</button>
+<button onclick="sendReaction('👏')">👏</button>
+<button onclick="sendReaction('😂')">😂</button>
+
+<h3>🔔 Notificaciones</h3>
+<div id="notifications"></div>
+
+<h3>💬 Chat</h3>
+<div id="chatBox"></div>
+<input id="chatInput">
+<button id="sendBtn">Enviar</button>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/libs/simplepeer.min.js"></script>
+<script src="listener.js"></script>
+
+</body>
+</html>
